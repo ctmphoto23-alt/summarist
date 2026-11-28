@@ -215,6 +215,10 @@ a:focus-visible {
   gap: 24px;
 }
 
+.nav__menu-toggle {
+  display: none;
+}
+
 .nav__search {
   margin: 0 20px;
 }
@@ -1190,6 +1194,32 @@ a:focus-visible {
     width: 100%;
   }
 
+  .nav__menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #032b41;
+    font-size: 24px;
+  }
+
+  .nav__list--wrapper {
+    display: none;
+    flex: 0 0 100%;
+    order: 2;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__list--open {
+    display: flex;
+  }
+
+  .nav__list {
+    padding: 10px 0;
+  }
+
   .reader__header {
     height: auto;
     min-height: 72px;
@@ -1303,10 +1333,6 @@ a:focus-visible {
 }
 
 @media (max-width: 576px) {
-  .nav__list--mobile {
-    display: none;
-  }
-
   .selected-book {
     flex-wrap: wrap;
     gap: 16px;

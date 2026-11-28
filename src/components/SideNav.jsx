@@ -1,3 +1,8 @@
+import { useRef, useState } from 'react'
+import { FiX } from 'react-icons/fi'
+import { pageHref } from '../navigation.js'
+import './SideNav.css'
+
 const navigationItems = [{ label: 'Highlights', icon: 'highlights' }]
 
 const supportItems = [
@@ -33,6 +38,8 @@ function UnavailableItem({ item }) {
 }
 
 function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled, fontScale, onFontScaleChange }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
   const isForYou = route.name === 'home'
   const isLibrary = route.name === 'library'
   const isSettings = route.name === 'settings'
@@ -41,23 +48,44 @@ function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled
   const settingsHref = pageHref('settings')
 
   return (
-    <nav className="side-nav" aria-label="Account navigation">
+    <nav className="side-nav" aria-label="Account navigation" onKeyDown={(event) => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }}>
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className="side-nav__toggle"
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        aria-controls="account-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <FiX aria-hidden="true" /> : <span aria-hidden="true">☰</span>}
+      </button>
+      <div id="account-navigation" className={`side-nav__menu${menuOpen ? ' side-nav__menu--open' : ''}`}>
       <ul className="side-nav__group">
         <li>
-          <a className={`side-nav__item${isForYou ? ' side-nav__item--active' : ''}`} href={forYouHref} onClick={(event) => onNavigate(event, forYouHref)} aria-current={isForYou ? 'page' : undefined}>
+          <a className={`side-nav__item${isForYou ? ' side-nav__item--active' : ''}`} href={forYouHref} onClick={(event) => { setMenuOpen(false); onNavigate(event, forYouHref) }} aria-current={isForYou ? 'page' : undefined}>
             <NavIcon name="home" />
             <span>For you</span>
           </a>
         </li>
         <li>
-          <a className={`side-nav__item${isLibrary ? ' side-nav__item--active' : ''}`} href={libraryHref} onClick={(event) => user ? onNavigate(event, libraryHref) : (event.preventDefault(), onAuthClick())} aria-current={isLibrary ? 'page' : undefined}>
+          <a className={`side-nav__item${isLibrary ? ' side-nav__item--active' : ''}`} href={libraryHref} onClick={(event) => {
+            setMenuOpen(false)
+            if (user) onNavigate(event, libraryHref)
+            else { event.preventDefault(); onAuthClick() }
+          }} aria-current={isLibrary ? 'page' : undefined}>
             <NavIcon name="library" />
             <span>My Library</span>
           </a>
         </li>
         {navigationItems.map((item) => <UnavailableItem key={item.label} item={item} />)}
         <li>
-          <a className="side-nav__item" href="#book-search">
+          <a className="side-nav__item" href="#book-search" onClick={() => setMenuOpen(false)}>
             <NavIcon name="search" />
             <span>Search</span>
           </a>
@@ -88,24 +116,23 @@ function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled
       </ul>
       <ul className="side-nav__group side-nav__group--bottom">
         <li>
-          <a className={`side-nav__item${isSettings ? ' side-nav__item--active' : ''}`} href={settingsHref} onClick={(event) => onNavigate(event, settingsHref)} aria-current={isSettings ? 'page' : undefined}>
+          <a className={`side-nav__item${isSettings ? ' side-nav__item--active' : ''}`} href={settingsHref} onClick={(event) => { setMenuOpen(false); onNavigate(event, settingsHref) }} aria-current={isSettings ? 'page' : undefined}>
             <NavIcon name="settings" />
             <span>Settings</span>
           </a>
         </li>
         {supportItems.map((item) => <UnavailableItem key={item.label} item={item} />)}
         <li>
-          <button type="button" className="side-nav__item" onClick={onAuthClick} disabled={authDisabled}>
+          <button type="button" className="side-nav__item" onClick={() => { setMenuOpen(false); onAuthClick() }} disabled={authDisabled}>
             <NavIcon name="logout" />
             <span>{authLabel === 'Log out' ? 'Logout' : authLabel}</span>
           </button>
         </li>
       </ul>
+      </div>
     </nav>
   )
 }
 
 export default SideNav
-import { pageHref } from '../navigation.js'
-import './SideNav.css'
 
