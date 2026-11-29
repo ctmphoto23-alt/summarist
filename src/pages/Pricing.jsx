@@ -1,13 +1,12 @@
-import { useState } from 'react'
 import { FaFileAlt, FaHandshake, FaSeedling } from 'react-icons/fa'
 import illustration from '../assets/pricing-top.png'
 import Questions from '../components/Questions.jsx'
 import BookSearch from '../components/BookSearch.jsx'
+import { pageHref } from '../navigation.js'
+import { plans } from '../plans.js'
 import './Pricing.css'
 
 export default function Pricing({ homeHref, onHome, onNavigate }) {
-  const [selectedPlan, setSelectedPlan] = useState('yearly')
-
   return (
     <main className="pricing">
       <header className="pricing__header">
@@ -41,28 +40,26 @@ export default function Pricing({ homeHref, onHome, onNavigate }) {
 
       <section className="pricing__plans row" aria-labelledby="pricing-plans-heading">
         <h2 id="pricing-plans-heading">Choose the plan that fits you</h2>
-        <fieldset className="pricing__plan-list" aria-labelledby="pricing-plans-heading">
-          <label className={`pricing__plan${selectedPlan === 'yearly' ? ' pricing__plan--selected' : ''}`}>
-            <input type="radio" name="plan" value="yearly" checked={selectedPlan === 'yearly'} onChange={() => setSelectedPlan('yearly')} />
-            <span className="pricing__plan-details">
-              <span className="pricing__plan-name">Premium Plus Yearly</span>
-              <span className="pricing__price">$99.99/year</span>
-              <span className="pricing__billing">7-day free trial included</span>
-            </span>
-          </label>
-          <div className="pricing__separator" aria-hidden="true">or</div>
-          <label className={`pricing__plan${selectedPlan === 'monthly' ? ' pricing__plan--selected' : ''}`}>
-            <input type="radio" name="plan" value="monthly" checked={selectedPlan === 'monthly'} onChange={() => setSelectedPlan('monthly')} />
-            <span className="pricing__plan-details">
-              <span className="pricing__plan-name">Premium Monthly</span>
-              <span className="pricing__price">$9.99/month</span>
-              <span className="pricing__billing">No trial included</span>
-            </span>
-          </label>
-        </fieldset>
+        <div className="pricing__plan-list">
+          {Object.entries(plans).map(([id, plan], index) => {
+            const href = pageHref('checkout', id)
+            return (
+              <div key={id}>
+                {index > 0 && <div className="pricing__separator" aria-hidden="true">or</div>}
+                <a className="pricing__plan" href={href} onClick={(event) => onNavigate(event, href)}>
+                  <span className="pricing__plan-details">
+                    <span className="pricing__plan-name">{plan.name}</span>
+                    <span className="pricing__price">{plan.price}</span>
+                    <span className="pricing__billing">{plan.billing}</span>
+                  </span>
+                  <span className="pricing__plan-action">Continue to checkout →</span>
+                </a>
+              </div>
+            )
+          })}
+        </div>
         <div className="pricing__cta">
-          <button type="button" className="btn pricing__cta-link">Start your free 7-day trial</button>
-          <p>Cancel your trial at any time before it ends, and you won’t be charged.</p>
+          <p>Choose a plan to view the checkout preview. Subscriptions are not available yet.</p>
         </div>
       </section>
 

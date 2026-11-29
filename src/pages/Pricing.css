@@ -90,11 +90,6 @@
   text-align: center;
 }
 
-.pricing__cta-link {
-  max-width: 300px;
-  margin: 0 auto;
-}
-
 .pricing__cta p {
   margin-top: 12px;
   color: #6b757b;
@@ -120,7 +115,9 @@
 
 .pricing__plan {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
   padding: 24px;
   border: 2px solid #bac8ce;
@@ -135,21 +132,14 @@
   background-color: #e7f4ed;
 }
 
-.pricing__plan--selected {
-  border-color: #2bd97c;
-}
-
 .pricing__plan:focus-within {
   outline: 2px solid #0365f2;
   outline-offset: 3px;
 }
 
-.pricing__plan input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  accent-color: #032b41;
+.pricing__plan-action {
+  color: #0365f2;
+  font-weight: 500;
 }
 
 .pricing__plan-details {

@@ -13,6 +13,7 @@ import Numbers from './components/Numbers.jsx'
 import Footer from './components/Footer.jsx'
 
 const Pricing = lazy(() => import('./pages/Pricing.jsx'))
+const Checkout = lazy(() => import('./pages/Checkout.jsx'))
 
 function App() {
   const [user, setUser] = useState(null)
@@ -93,9 +94,13 @@ function App() {
     <>
       {!user && route.name === 'home' && <Navbar onAuthClick={handleAuthClick} authLabel={authLabel} authDisabled={authDisabled} onNavigate={navigate} />}
       {authError && <p className="auth-status" role="alert">{authError}</p>}
-      {isPricing ? (
+      {isPricing || route.name === 'checkout' ? (
         <Suspense fallback={<main className="row"><p role="status">Loading page...</p></main>}>
-          <Pricing homeHref={pageHref('home')} onHome={(event) => navigate(event, pageHref('home'))} onNavigate={navigate} />
+          {isPricing ? (
+            <Pricing homeHref={pageHref('home')} onHome={(event) => navigate(event, pageHref('home'))} onNavigate={navigate} />
+          ) : (
+            <Checkout planId={route.id} onNavigate={navigate} />
+          )}
         </Suspense>
       ) : user || route.name !== 'home' ? (
         <ForYou

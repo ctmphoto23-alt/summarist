@@ -5,7 +5,7 @@ function basePath() {
 export function readRoute() {
   const url = new URL(window.location.href)
   const path = url.pathname.slice(basePath().length)
-  const match = /^(book|player)\/(.+)$/.exec(path)
+  const match = /^(book|player|checkout)\/(.+)$/.exec(path)
   if (match) {
     try {
       return { name: match[1], id: decodeURIComponent(match[2]) }
