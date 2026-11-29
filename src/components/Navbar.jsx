@@ -8,7 +8,7 @@ function Navbar({ onAuthClick, authLabel, authDisabled, onNavigate }) {
   const menuButtonRef = useRef(null)
 
   return (
-    <nav className="nav" onKeyDown={(event) => {
+    <nav className={`nav${menuOpen ? ' nav--open' : ''}`} onKeyDown={(event) => {
       if (event.key === 'Escape' && menuOpen) {
         setMenuOpen(false)
         menuButtonRef.current?.focus()
@@ -30,6 +30,15 @@ function Navbar({ onAuthClick, authLabel, authDisabled, onNavigate }) {
         >
           {menuOpen ? <FiX aria-hidden="true" /> : <span aria-hidden="true">☰</span>}
         </button>
+        {menuOpen && (
+          <button
+            type="button"
+            className="nav__backdrop"
+            aria-label="Close navigation menu"
+            tabIndex={-1}
+            onClick={() => { setMenuOpen(false); menuButtonRef.current?.focus() }}
+          />
+        )}
         <ul id="home-navigation" className={`nav__list--wrapper${menuOpen ? ' nav__list--open' : ''}`}>
           <li className="nav__list nav__list--login">
             <button type="button" onClick={() => { setMenuOpen(false); onAuthClick() }} disabled={authDisabled}>{authLabel}</button>

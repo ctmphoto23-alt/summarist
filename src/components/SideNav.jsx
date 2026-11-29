@@ -48,7 +48,7 @@ function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled
   const settingsHref = pageHref('settings')
 
   return (
-    <nav className="side-nav" aria-label="Account navigation" onKeyDown={(event) => {
+    <nav className={`side-nav${menuOpen ? ' side-nav--open' : ''}`} aria-label="Account navigation" onKeyDown={(event) => {
       if (event.key === 'Escape' && menuOpen) {
         setMenuOpen(false)
         menuButtonRef.current?.focus()
@@ -65,6 +65,15 @@ function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled
       >
         {menuOpen ? <FiX aria-hidden="true" /> : <span aria-hidden="true">☰</span>}
       </button>
+      {menuOpen && (
+        <button
+          type="button"
+          className="side-nav__backdrop"
+          aria-label="Close navigation menu"
+          tabIndex={-1}
+          onClick={() => { setMenuOpen(false); menuButtonRef.current?.focus() }}
+        />
+      )}
       <div id="account-navigation" className={`side-nav__menu${menuOpen ? ' side-nav__menu--open' : ''}`}>
       <ul className="side-nav__group">
         <li>
