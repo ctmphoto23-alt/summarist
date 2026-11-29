@@ -92,12 +92,12 @@ function App() {
 
   return (
     <>
-      {!user && route.name === 'home' && <Navbar onAuthClick={handleAuthClick} authLabel={authLabel} authDisabled={authDisabled} onNavigate={navigate} />}
+      {!user && route.name === 'home' && <Navbar onAuthClick={handleAuthClick} authLabel={authLabel} authDisabled={authDisabled} />}
       {authError && <p className="auth-status" role="alert">{authError}</p>}
       {isPricing || route.name === 'checkout' ? (
         <Suspense fallback={<main className="row"><p role="status">Loading page...</p></main>}>
           {isPricing ? (
-            <Pricing homeHref={pageHref('home')} onHome={(event) => navigate(event, pageHref('home'))} onNavigate={navigate} />
+            <Pricing user={user} homeHref={pageHref('home')} onHome={(event) => navigate(event, pageHref('home'))} onNavigate={navigate} />
           ) : (
             <Checkout planId={route.id} onNavigate={navigate} />
           )}

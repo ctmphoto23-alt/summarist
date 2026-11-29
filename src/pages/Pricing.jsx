@@ -6,12 +6,12 @@ import { pageHref } from '../navigation.js'
 import { plans } from '../plans.js'
 import './Pricing.css'
 
-export default function Pricing({ homeHref, onHome, onNavigate }) {
+export default function Pricing({ user, homeHref, onHome, onNavigate }) {
   return (
     <main className="pricing">
       <header className="pricing__header">
         <a className="pricing__back" href={homeHref} onClick={onHome}>Back</a>
-        <BookSearch onNavigate={onNavigate} />
+        {user && <BookSearch onNavigate={onNavigate} />}
       </header>
       <section className="pricing__hero">
         <div className="pricing__intro">

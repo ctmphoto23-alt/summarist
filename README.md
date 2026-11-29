@@ -17,8 +17,9 @@ out returns to the homepage.
 Book details are fetched by the book's unique ID from the single-book API.
 Their `/book/<id>` URLs can be opened or refreshed without signing in; older
 `?book=<id>` links also work. Deployment hosts must serve `index.html` for
-book-detail, library, settings, player, pricing, choose-plan, and checkout paths. Search is
-available on every page and uses the books search API to find titles or authors.
+book-detail, library, settings, player, pricing, choose-plan, and checkout paths.
+Signed-in users, including guests, can search for titles or authors on reader
+and pricing pages using the books search API.
 Read and Listen require sign-in; premium books lead to `/choose-plan`,
 while free books lead to `/player/<id>`, where signed-in users can read the
 summary, adjust its text size using the sidebar controls, and play available

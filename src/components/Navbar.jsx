@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react'
 import { FiX } from 'react-icons/fi'
 import logo from '../assets/summarist-logo.png'
-import BookSearch from './BookSearch.jsx'
 
-function Navbar({ onAuthClick, authLabel, authDisabled, onNavigate }) {
+function Navbar({ onAuthClick, authLabel, authDisabled }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
 
@@ -18,7 +17,6 @@ function Navbar({ onAuthClick, authLabel, authDisabled, onNavigate }) {
         <figure className="nav__img--mask">
           <img className="nav__img" src={logo} alt="Summarist" />
         </figure>
-        <div className="nav__search"><BookSearch onNavigate={onNavigate} /></div>
         <button
           ref={menuButtonRef}
           type="button"

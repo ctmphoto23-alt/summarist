@@ -93,12 +93,14 @@ function SideNav({ user, route, onNavigate, onAuthClick, authLabel, authDisabled
           </a>
         </li>
         {navigationItems.map((item) => <UnavailableItem key={item.label} item={item} />)}
-        <li>
-          <a className="side-nav__item" href="#book-search" onClick={() => setMenuOpen(false)}>
-            <NavIcon name="search" />
-            <span>Search</span>
-          </a>
-        </li>
+        {user && (
+          <li>
+            <a className="side-nav__item" href="#book-search" onClick={() => setMenuOpen(false)}>
+              <NavIcon name="search" />
+              <span>Search</span>
+            </a>
+          </li>
+        )}
         {onFontScaleChange && (
           <li>
             <div className="side-nav__font-sizes" role="group" aria-label="Reading text size">

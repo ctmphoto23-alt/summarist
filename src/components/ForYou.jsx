@@ -132,7 +132,7 @@ function ForYou({ user, onAuthClick, authLabel, authLoading, authDisabled, route
         <img className="reader__logo" src={logo} alt="Summarist" />
         <div className="reader__header-right">
           {user && <span className="reader__user">Signed in {user.isAnonymous ? 'as guest' : `as ${user.email}`}</span>}
-          <BookSearch key={`${route.name}:${route.id ?? ''}`} onNavigate={onNavigate} />
+          {user && <BookSearch key={`${route.name}:${route.id ?? ''}`} onNavigate={onNavigate} />}
         </div>
       </header>
 

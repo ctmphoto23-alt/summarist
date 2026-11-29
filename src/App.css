@@ -220,10 +220,6 @@ a:focus-visible {
   display: none;
 }
 
-.nav__search {
-  margin: 0 20px;
-}
-
 .nav__img--mask {
   max-width: 200px;
 }
@@ -1183,16 +1179,6 @@ a:focus-visible {
     gap: 12px;
     padding-top: 16px;
     padding-bottom: 16px;
-  }
-
-  .nav__search {
-    flex: 0 0 100%;
-    order: 1;
-    margin: 0;
-  }
-
-  .nav__search .book-search {
-    width: 100%;
   }
 
   .nav__menu-toggle {
